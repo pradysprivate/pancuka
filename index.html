@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Pancuka — Our Love Story</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Dancing+Script:wght@400;700&family=Libre+Baskerville:ital@1&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --rose:       #e8a0a0;
+    --blush:      #f5c6c6;
+    --crimson:    #8b1a2a;
+    --deep:       #1a0a0d;
+    --ember:      #c0392b;
+    --gold:       #d4a853;
+    --cream:      #f9f0e8;
+    --glass:      rgba(255,255,255,0.07);
+    --glass-b:    rgba(255,255,255,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  .cursor {
+    position: fixed; width: 12px; height: 12px;
+    background: var(--rose); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform .15s ease, background .3s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position: fixed; width: 34px; height: 34px;
+    border: 1px solid rgba(232,160,160,.5); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform .4s ease;
+  }
+
+  /* ── PARTICLES CANVAS ── */
+  #particles-canvas {
+    position: fixed; inset: 0; pointer-events: none;
+    z-index: 1; opacity: .6;
+  }
+
+  /* ── SECTION BASE ── */
+  section { position: relative; }
+
+  /* ─────────────────────────────────────
+     1. HERO
+  ───────────────────────────────────── */
+  #hero {
+    height: 100vh; display: flex; align-items: center;
+    justify-content: center; overflow: hidden;
+    background: var(--deep);
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, #3d0a12 0%, #1a0508 40%, #0d0205 100%);
+    z-index: 0;
+  }
+
+  /* Couple photo placeholder — replace src with your photo */
+  .hero-photo {
+    position: absolute; inset: 0;
+    background: url('couple1.jpg') center/cover no-repeat;
+    z-index: 0; opacity: .35;
+    filter: saturate(.7) brightness(.6);
+    transform: scale(1.05);
+    animation: slowZoom 20s ease-in-out infinite alternate;
+  }
+
+  @keyframes slowZoom {
+    from { transform: scale(1.05); }
+    to   { transform: scale(1.15); }
+  }
+
+  .hero-vignette {
+    position: absolute; inset: 0; z-index: 1;
+    background: radial-gradient(ellipse at center, transparent 30%, rgba(13,2,5,.85) 100%);
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 2rem;
+    animation: fadeUp 1.8s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: var(--rose); letter-spacing: .25em;
+    margin-bottom: 1rem;
+    animation: fadeUp 1.8s .3s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    font-weight: 700; font-style: italic;
+    line-height: 1; letter-spacing: -.02em;
+    background: linear-gradient(135deg, #fff 0%, var(--blush) 40%, var(--rose) 70%, var(--gold) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeUp 1.8s .5s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  .hero-divider {
+    width: 60px; height: 1px; background: var(--rose);
+    margin: 1.8rem auto; opacity: .6;
+    animation: fadeUp 1.8s .7s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    font-style: italic; letter-spacing: .12em;
+    color: rgba(249,240,232,.75);
+    max-width: 500px; margin: 0 auto;
+    animation: fadeUp 1.8s .9s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%); z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    opacity: .5; animation: bounce 2s infinite;
+  }
+  .hero-scroll span {
+    font-size: .65rem; letter-spacing: .25em; text-transform: uppercase;
+  }
+  .hero-scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--rose), transparent);
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ─────────────────────────────────────
+     2. MEMORY CAROUSEL
+  ───────────────────────────────────── */
+  #memories {
+    padding: 8rem 2rem;
+    background: linear-gradient(180deg, var(--deep) 0%, #1f0812 50%, var(--deep) 100%);
+  }
+
+  .section-label {
+    text-align: center; margin-bottom: 4rem;
+  }
+  .section-label .eyebrow {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.1rem; color: var(--rose);
+    letter-spacing: .2em; display: block;
+    margin-bottom: .5rem;
+  }
+  .section-label h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-style: italic; font-weight: 400;
+    color: var(--cream);
+  }
+
+  .carousel-track-wrap {
+    overflow: hidden; position: relative;
+    max-width: 900px; margin: 0 auto;
+  }
+
+  .carousel-track {
+    display: flex; gap: 0;
+    transition: transform .8s cubic-bezier(.77,0,.18,1);
+  }
+
+  .memory-slide {
+    flex: 0 0 100%;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; align-items: stretch;
+    min-height: 520px;
+  }
+
+  @media(max-width:680px) {
+    .memory-slide { grid-template-columns: 1fr; min-height: auto; }
+  }
+
+  .slide-img {
+    width: 100%; height: 100%; min-height: 360px;
+    object-fit: cover; display: block;
+    /* Replace src on each .memory-slide img */
+    background: linear-gradient(135deg, #3d0a12, #1a0508);
+    filter: saturate(.8) brightness(.85);
+    transition: filter .5s;
+  }
+  .slide-img:hover { filter: saturate(1.1) brightness(.95); }
+
+  .slide-caption {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,.07);
+    padding: 3rem 2.5rem;
+    display: flex; flex-direction: column;
+    justify-content: center; gap: 1.2rem;
+  }
+
+  .slide-num {
+    font-size: .7rem; letter-spacing: .3em;
+    text-transform: uppercase; color: var(--rose); opacity: .7;
+  }
+
+  .slide-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    font-style: italic; line-height: 1.2;
+    color: var(--cream);
+  }
+
+  .slide-poem {
+    font-size: 1rem; line-height: 1.8;
+    color: rgba(249,240,232,.65);
+    font-style: italic;
+  }
+
+  .carousel-controls {
+    display: flex; justify-content: center;
+    align-items: center; gap: 1.5rem; margin-top: 2.5rem;
+  }
+
+  .carousel-btn {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(232,160,160,.3);
+    background: var(--glass); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--rose); font-size: 1.1rem;
+    transition: all .3s; backdrop-filter: blur(10px);
+  }
+  .carousel-btn:hover {
+    background: rgba(139,26,42,.3);
+    border-color: var(--rose);
+    transform: scale(1.1);
+  }
+
+  .carousel-dots { display: flex; gap: .5rem; }
+  .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(232,160,160,.3); cursor: pointer;
+    transition: all .3s;
+  }
+  .dot.active { background: var(--rose); transform: scale(1.4); }
+
+  /* ─────────────────────────────────────
+     3. LOVE MESSAGE
+  ───────────────────────────────────── */
+  #message {
+    min-height: 100vh; display: flex;
+    align-items: center; justify-content: center;
+    padding: 8rem 2rem; position: relative; overflow: hidden;
+  }
+
+  .msg-bg {
+    position: absolute; inset: 0;
+    background: url('solo1.jpg') center/cover no-repeat;
+    filter: blur(8px) saturate(.5) brightness(.3);
+    transform: scale(1.08);
+    z-index: 0;
+  }
+
+  .msg-overlay {
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg,
+      rgba(13,2,5,.7) 0%,
+      rgba(26,5,8,.5) 50%,
+      rgba(13,2,5,.7) 100%
+    );
+  }
+
+  .msg-content {
+    position: relative; z-index: 2;
+    max-width: 720px; text-align: center;
+  }
+
+  .msg-content .eyebrow {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.1rem; color: var(--rose);
+    letter-spacing: .2em; margin-bottom: 2rem;
+    display: block;
+  }
+
+  .msg-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    font-style: italic; line-height: 2;
+    color: rgba(255,240,235,.88);
+  }
+
+  .msg-line {
+    display: block; opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .msg-line.visible { opacity: 1; transform: none; }
+
+  .msg-line.break { margin-top: 1.4em; }
+
+  /* ─────────────────────────────────────
+     4. GALLERY
+  ───────────────────────────────────── */
+  #gallery {
+    padding: 8rem 2rem;
+    background: var(--deep);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem; max-width: 1100px; margin: 0 auto;
+  }
+
+  .gallery-item {
+    position: relative; overflow: hidden;
+    aspect-ratio: 3/4; cursor: pointer;
+    border-radius: 4px;
+  }
+
+  /* Each gallery item uses a CSS class for its image */
+  .gallery-item img,
+  .gallery-item .g-img {
+    width: 100%; height: 100%; object-fit: cover;
+    display: block;
+    transition: transform .7s cubic-bezier(.25,.46,.45,.94), filter .5s;
+    filter: saturate(.75) brightness(.8);
+  }
+
+  .gallery-item:hover img,
+  .gallery-item:hover .g-img {
+    transform: scale(1.07);
+    filter: saturate(1.1) brightness(.95);
+  }
+
+  .gallery-item::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(13,2,5,.8) 100%);
+    transition: opacity .4s;
+  }
+
+  .gallery-item:hover::after { opacity: .4; }
+
+  .gallery-glow {
+    position: absolute; inset: 0; border-radius: 4px;
+    box-shadow: inset 0 0 0 1px rgba(232,160,160,0);
+    transition: box-shadow .4s;
+    z-index: 1; pointer-events: none;
+  }
+  .gallery-item:hover .gallery-glow {
+    box-shadow: inset 0 0 0 1px rgba(232,160,160,.35),
+                0 0 30px rgba(139,26,42,.3);
+  }
+
+  /* Lightbox */
+  #lightbox {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(13,2,5,.95);
+    display: none; align-items: center;
+    justify-content: center; backdrop-filter: blur(6px);
+    cursor: zoom-out;
+  }
+  #lightbox.open { display: flex; animation: fadeIn .3s ease; }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  #lightbox img {
+    max-width: 90vw; max-height: 88vh;
+    border-radius: 4px; cursor: default;
+    box-shadow: 0 0 80px rgba(139,26,42,.5);
+  }
+  #lightbox-close {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    font-size: 1.8rem; color: var(--rose); cursor: pointer;
+    opacity: .7; transition: opacity .2s;
+  }
+  #lightbox-close:hover { opacity: 1; }
+
+  /* ─────────────────────────────────────
+     5. FINAL — I LOVE YOU
+  ───────────────────────────────────── */
+  #finale {
+    min-height: 100vh; display: flex;
+    align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    background: #0a0205;
+  }
+
+  .finale-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse at 50% 60%,
+      rgba(139,26,42,.4) 0%,
+      rgba(60,5,15,.2) 40%,
+      rgba(10,2,5,0) 70%
+    );
+    animation: pulseBg 4s ease-in-out infinite;
+  }
+
+  @keyframes pulseBg {
+    0%,100% { opacity: .7; transform: scale(1); }
+    50%      { opacity: 1;  transform: scale(1.05); }
+  }
+
+  .finale-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 2rem;
+  }
+
+  .finale-pre {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: var(--rose); letter-spacing: .2em;
+    opacity: 0; animation: fadeUp 1.5s 1s both;
+    margin-bottom: 1.5rem; display: block;
+  }
+
+  .finale-main {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3rem, 11vw, 9rem);
+    font-weight: 700; line-height: 1.1;
+    background: linear-gradient(135deg,
+      #fff 0%, var(--blush) 25%,
+      var(--rose) 55%, var(--crimson) 80%, var(--gold) 100%
+    );
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    animation: fadeUp 2s 1.4s cubic-bezier(.22,1,.36,1) both,
+               heartbeat 2.8s 3.5s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    14%     { transform: scale(1.04); }
+    28%     { transform: scale(1); }
+    42%     { transform: scale(1.03); }
+    56%     { transform: scale(1); }
+  }
+
+  .finale-heart {
+    display: block; font-size: clamp(2.5rem, 7vw, 5rem);
+    margin-top: 1.5rem; opacity: 0;
+    animation: fadeUp 1.5s 2.2s both;
+    animation-timing-function: cubic-bezier(.22,1,.36,1);
+  }
+
+  .finale-name {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 4rem);
+    font-style: italic;
+    color: var(--gold); opacity: 0;
+    animation: fadeUp 1.5s 2.6s cubic-bezier(.22,1,.36,1) both;
+    margin-top: .5rem;
+  }
+
+  /* Orbiting hearts */
+  .orbit-heart {
+    position: absolute; font-size: 1.2rem;
+    opacity: 0; pointer-events: none;
+    animation: orbit 8s linear infinite;
+  }
+
+  @keyframes orbit {
+    0%   { opacity: 0; }
+    10%  { opacity: .6; }
+    90%  { opacity: .6; }
+    100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(.3); }
+  }
+
+  /* ── MUSIC BUTTON ── */
+  #music-btn {
+    position: fixed; bottom: 2rem; right: 2rem;
+    z-index: 500; width: 48px; height: 48px;
+    border-radius: 50%; border: 1px solid rgba(232,160,160,.3);
+    background: rgba(26,5,8,.8); backdrop-filter: blur(10px);
+    color: var(--rose); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; transition: all .3s;
+  }
+  #music-btn:hover {
+    background: rgba(139,26,42,.4);
+    border-color: var(--rose);
+    transform: scale(1.1);
+  }
+
+  /* ── REVEAL UTILITY ── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .9s ease, transform .9s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--deep); }
+  ::-webkit-scrollbar-thumb { background: var(--crimson); border-radius: 2px; }
+
+  /* ── PHOTO PLACEHOLDERS (colored bg if no real image) ── */
+  .photo-ph { background: linear-gradient(135deg, #3d0a12 0%, #1a0508 60%, #2a0510 100%); }
+
+  /* ── NAV DOTS (right side) ── */
+  .nav-dots {
+    position: fixed; right: 1.5rem; top: 50%; z-index: 200;
+    transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: .7rem;
+  }
+  .nav-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(232,160,160,.25); cursor: pointer;
+    transition: all .3s; position: relative;
+  }
+  .nav-dot::after {
+    content: attr(data-label);
+    position: absolute; right: 16px; top: 50%;
+    transform: translateY(-50%);
+    font-size: .65rem; letter-spacing: .15em;
+    text-transform: uppercase; white-space: nowrap;
+    color: var(--rose); opacity: 0; pointer-events: none;
+    transition: opacity .3s;
+  }
+  .nav-dot:hover::after { opacity: 1; }
+  .nav-dot.active { background: var(--rose); transform: scale(1.6); }
+
+  @media(max-width:480px) { .nav-dots { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- Particles -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- Side nav dots -->
+<nav class="nav-dots" id="nav-dots">
+  <div class="nav-dot active" data-section="hero"     data-label="Our Story"></div>
+  <div class="nav-dot"        data-section="memories" data-label="Memories"></div>
+  <div class="nav-dot"        data-section="message"  data-label="Message"></div>
+  <div class="nav-dot"        data-section="gallery"  data-label="Gallery"></div>
+  <div class="nav-dot"        data-section="finale"   data-label="I Love You"></div>
+</nav>
+
+<!-- Music button -->
+<button id="music-btn" title="Toggle music" aria-label="Toggle music">♪</button>
+<audio id="bg-audio" loop>
+  <!-- Add your audio file here: <source src="music.mp3" type="audio/mpeg"> -->
+</audio>
+
+<!-- ═══════════════════════════════════
+     1. HERO
+════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <!-- Replace 'couple1.jpg' with your photo path -->
+  <div class="hero-photo" style="background-image: url('couple1.jpg')"></div>
+  <div class="hero-vignette"></div>
+
+  <div class="hero-content">
+    <span class="hero-eyebrow">✦ Una historia de amor ✦</span>
+    <h1 class="hero-title">Our Story</h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">Every moment with you is magic</p>
+  </div>
+
+  <div class="hero-scroll">
+    <span>scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════
+     2. MEMORY CAROUSEL
+════════════════════════════════════ -->
+<section id="memories">
+  <div class="section-label reveal">
+    <span class="eyebrow">✦ nuestros momentos ✦</span>
+    <h2>Memories We've Made</h2>
+  </div>
+
+  <div class="carousel-track-wrap reveal">
+    <div class="carousel-track" id="carousel-track">
+
+      <!-- SLIDE 1 — replace src -->
+      <div class="memory-slide">
+        <img class="slide-img photo-ph" src="couple1.jpg" alt="Memory 1" onerror="this.style.background='linear-gradient(135deg,#3d0a12,#1a0508)'">
+        <div class="slide-caption">
+          <span class="slide-num">01 / 04</span>
+          <h3 class="slide-title">The First Glance</h3>
+          <p class="slide-poem">In that stolen moment time forgot to move, and every heartbeat whispered your name like a secret the universe had kept just for me.</p>
+        </div>
+      </div>
+
+      <!-- SLIDE 2 — replace src -->
+      <div class="memory-slide">
+        <div class="slide-caption" style="order:-1">
+          <span class="slide-num">02 / 04</span>
+          <h3 class="slide-title">Golden Hours</h3>
+          <p class="slide-poem">Wrapped in the amber light of a day that refused to end, I found the whole sky reflected in your laugh — and I understood forever.</p>
+        </div>
+        <img class="slide-img photo-ph" src="couple2.jpg" alt="Memory 2" onerror="this.style.background='linear-gradient(135deg,#1a0508,#2e0710)'">
+      </div>
+
+      <!-- SLIDE 3 — replace src -->
+      <div class="memory-slide">
+        <img class="slide-img photo-ph" src="solo1.jpg" alt="Memory 3" onerror="this.style.background='linear-gradient(135deg,#2a0510,#1a0508)'">
+        <div class="slide-caption">
+          <span class="slide-num">03 / 04</span>
+          <h3 class="slide-title">Soft & Luminous</h3>
+          <p class="slide-poem">You exist the way dawn exists — quietly, inevitably, turning everything it touches into something worth waking up for.</p>
+        </div>
+      </div>
+
+      <!-- SLIDE 4 — replace src -->
+      <div class="memory-slide">
+        <div class="slide-caption" style="order:-1">
+          <span class="slide-num">04 / 04</span>
+          <h3 class="slide-title">Always & Always</h3>
+          <p class="slide-poem">Some loves are seasons. Ours is a compass — every direction we face somehow leads us back to the same beautiful beginning.</p>
+        </div>
+        <img class="slide-img photo-ph" src="couple3.jpg" alt="Memory 4" onerror="this.style.background='linear-gradient(135deg,#1a0508,#3d0a12)'">
+      </div>
+
+    </div><!-- /track -->
+  </div>
+
+  <div class="carousel-controls reveal">
+    <button class="carousel-btn" id="prev-btn" aria-label="Previous">&#8592;</button>
+    <div class="carousel-dots" id="carousel-dots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+    <button class="carousel-btn" id="next-btn" aria-label="Next">&#8594;</button>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════
+     3. LOVE MESSAGE
+════════════════════════════════════ -->
+<section id="message">
+  <!-- Replace 'solo1.jpg' with your background photo -->
+  <div class="msg-bg" style="background-image:url('solo1.jpg')"></div>
+  <div class="msg-overlay"></div>
+
+  <div class="msg-content">
+    <span class="eyebrow reveal">✦ para ti, siempre ✦</span>
+
+    <p class="msg-text" id="poem-text">
+      <span class="msg-line">"Cada instante, cerca de mi corazón vivís,</span>
+      <span class="msg-line">"dulce sed de la vida", eso me decís.</span>
+      <span class="msg-line">Cada instante, cerca de mi corazón vivís.</span>
+      <span class="msg-line break">Cada atardecer, sobre mis ojos,</span>
+      <span class="msg-line">siento el vuelo de tu pañuelo.</span>
+      <span class="msg-line">Cada noche me trae el desfile de tus recuerdos.</span>
+      <span class="msg-line">Cuando intento respirar,</span>
+      <span class="msg-line">me inunda tu perfume;</span>
+      <span class="msg-line">me trae un mensaje que todo lo perfuma.</span>
+      <span class="msg-line">Hasta los latidos de mi pecho cantan tus canciones.</span>
+      <span class="msg-line">Cada instante…</span>
+      <span class="msg-line break">Te preguntarás por qué te amo de esta manera.</span>
+      <span class="msg-line">Me vas a creer un loco, y yo mismo lo confieso.</span>
+      <span class="msg-line">Pero estas cosas de locos,</span>
+      <span class="msg-line">solo los locos las entienden;</span>
+      <span class="msg-line">qué placer hay en quemarse,</span>
+      <span class="msg-line">solo las mariposas lo saben.</span>
+      <span class="msg-line">Vos seguí encendiéndome así,</span>
+      <span class="msg-line">viniendo siempre a mis sueños.</span>
+      <span class="msg-line">Cada instante…"</span>
+    </p>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════
+     4. GALLERY
+════════════════════════════════════ -->
+<section id="gallery">
+  <div class="section-label reveal">
+    <span class="eyebrow">✦ nuestra galería ✦</span>
+    <h2>A Collection of Us</h2>
+  </div>
+
+  <div class="gallery-grid reveal">
+    <!-- Add / replace src values with your photo paths -->
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img class="g-img photo-ph" src="couple1.jpg" alt="Gallery 1" onerror="this.style.background='linear-gradient(135deg,#3d0a12,#1a0508)'">
+      <div class="gallery-glow"></div>
+    </div>
+    <div class="gallery-item" style="aspect-ratio:1" onclick="openLightbox(this)">
+      <img class="g-img photo-ph" src="solo1.jpg" alt="Gallery 2" onerror="this.style.background='linear-gradient(135deg,#2a0510,#1a0508)'">
+      <div class="gallery-glow"></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img class="g-img photo-ph" src="couple2.jpg" alt="Gallery 3" onerror="this.style.background='linear-gradient(135deg,#1a0508,#3d0a12)'">
+      <div class="gallery-glow"></div>
+    </div>
+    <div class="gallery-item" style="aspect-ratio:1" onclick="openLightbox(this)">
+      <img class="g-img photo-ph" src="solo2.jpg" alt="Gallery 4" onerror="this.style.background='linear-gradient(135deg,#3d0a12,#2a0510)'">
+      <div class="gallery-glow"></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img class="g-img photo-ph" src="couple3.jpg" alt="Gallery 5" onerror="this.style.background='linear-gradient(135deg,#1a0508,#2e0710)'">
+      <div class="gallery-glow"></div>
+    </div>
+    <div class="gallery-item" style="aspect-ratio:1" onclick="openLightbox(this)">
+      <img class="g-img photo-ph" src="solo3.jpg" alt="Gallery 6" onerror="this.style.background='linear-gradient(135deg,#2e0710,#1a0508)'">
+      <div class="gallery-glow"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeLightbox(event)">
+  <span id="lightbox-close" onclick="closeLightbox()">✕</span>
+  <img id="lightbox-img" src="" alt="Full photo">
+</div>
+
+
+<!-- ═══════════════════════════════════
+     5. FINALE
+════════════════════════════════════ -->
+<section id="finale">
+  <div class="finale-bg"></div>
+
+  <!-- Orbiting hearts injected via JS -->
+
+  <div class="finale-content">
+    <span class="finale-pre">con todo mi amor</span>
+    <h2 class="finale-main">I Love You</h2>
+    <span class="finale-heart">♥</span>
+    <span class="finale-name">Mi Pancuka</span>
+  </div>
+</section>
+
+
+<!-- ═════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+/* ── 1. CUSTOM CURSOR ── */
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top  = my + 'px';
+});
+
+(function animRing() {
+  rx += (mx - rx) * .12;
+  ry += (my - ry) * .12;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+document.querySelectorAll('a,button,.gallery-item,.carousel-btn,.nav-dot').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.style.transform = 'translate(-50%,-50%) scale(2.5)');
+  el.addEventListener('mouseleave', () => cursor.style.transform = 'translate(-50%,-50%) scale(1)');
+});
+
+
+/* ── 2. PARTICLE CANVAS ── */
+const canvas = document.getElementById('particles-canvas');
+const ctx    = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width  = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+class Particle {
+  constructor() { this.reset(true); }
+  reset(init) {
+    this.x  = Math.random() * W;
+    this.y  = init ? Math.random() * H : H + 10;
+    this.r  = Math.random() * 2 + .5;
+    this.sp = Math.random() * .4 + .15;
+    this.op = Math.random() * .4 + .1;
+    this.drift = (Math.random() - .5) * .3;
+    this.isHeart = Math.random() < .08;
+  }
+  update() {
+    this.y  -= this.sp;
+    this.x  += this.drift;
+    if (this.y < -20) this.reset(false);
+  }
+  draw() {
+    ctx.save();
+    ctx.globalAlpha = this.op;
+    if (this.isHeart) {
+      ctx.fillStyle = '#c0392b';
+      ctx.font = `${this.r * 7}px serif`;
+      ctx.fillText('♥', this.x, this.y);
+    } else {
+      ctx.fillStyle = '#e8a0a0';
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
+for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+(function animPart() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animPart);
+})();
+
+
+/* ── 3. CAROUSEL ── */
+const track   = document.getElementById('carousel-track');
+const dots    = document.querySelectorAll('.dot');
+const slides  = document.querySelectorAll('.memory-slide');
+let current   = 0;
+const total   = slides.length;
+
+function goTo(n) {
+  current = (n + total) % total;
+  track.style.transform = `translateX(-${current * 100}%)`;
+  dots.forEach((d, i) => d.classList.toggle('active', i === current));
+}
+
+document.getElementById('next-btn').addEventListener('click', () => goTo(current + 1));
+document.getElementById('prev-btn').addEventListener('click', () => goTo(current - 1));
+dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
+
+// Auto-advance
+setInterval(() => goTo(current + 1), 5000);
+
+// Touch swipe
+let tsX = 0;
+track.addEventListener('touchstart', e => tsX = e.touches[0].clientX, {passive:true});
+track.addEventListener('touchend',   e => {
+  const dx = e.changedTouches[0].clientX - tsX;
+  if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
+}, {passive:true});
+
+
+/* ── 4. SCROLL REVEALS ── */
+const revealEls = document.querySelectorAll('.reveal');
+const revealIO  = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: .15 });
+revealEls.forEach(el => revealIO.observe(el));
+
+
+/* ── 5. POEM LINE REVEAL ── */
+const poemLines = document.querySelectorAll('.msg-line');
+const poemIO    = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      poemLines.forEach((line, i) => {
+        setTimeout(() => line.classList.add('visible'), i * 180);
+      });
+      poemIO.disconnect();
+    }
+  });
+}, { threshold: .1 });
+poemIO.observe(document.getElementById('poem-text'));
+
+
+/* ── 6. NAV DOTS ── */
+const sections  = ['hero','memories','message','gallery','finale'];
+const navDots   = document.querySelectorAll('.nav-dot');
+
+const secIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      navDots.forEach(d => d.classList.toggle('active', d.dataset.section === id));
+    }
+  });
+}, { threshold: .4 });
+
+sections.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) secIO.observe(el);
+});
+
+navDots.forEach(d => {
+  d.addEventListener('click', () => {
+    document.getElementById(d.dataset.section)?.scrollIntoView({behavior:'smooth'});
+  });
+});
+
+
+/* ── 7. LIGHTBOX ── */
+function openLightbox(el) {
+  const img = el.querySelector('img');
+  if (!img || !img.src) return;
+  document.getElementById('lightbox-img').src = img.src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(e) {
+  if (e && e.target !== document.getElementById('lightbox') &&
+      e.target !== document.getElementById('lightbox-close')) return;
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox({target:document.getElementById('lightbox')}); });
+
+
+/* ── 8. MUSIC BUTTON ── */
+const audio = document.getElementById('bg-audio');
+const musicBtn = document.getElementById('music-btn');
+
+let isPlaying = false;
+
+// ensure audio source is set
+audio.src = "music.mp3";   // <-- yaha tera file name (music.mp3) hona chahiye
+audio.loop = true;
+audio.volume = 0.4;
+
+// click event
+musicBtn.addEventListener('click', () => {
+  if (!isPlaying) {
+    audio.play().then(() => {
+      musicBtn.textContent = '♫';
+      isPlaying = true;
+    }).catch(err => {
+      console.log("Play error:", err);
+    });
+  } else {
+    audio.pause();
+    musicBtn.textContent = '♪';
+    isPlaying = false;
+  }
+});
+
+/* ── 9. ORBITING HEARTS in finale ── */
+const finale = document.getElementById('finale');
+const heartChars = ['♥','♡','❤','✿'];
+
+for (let i = 0; i < 18; i++) {
+  const h  = document.createElement('span');
+  h.classList.add('orbit-heart');
+  const angle = Math.random() * 360;
+  const dist  = 120 + Math.random() * 260;
+  const tx    = `${Math.cos(angle * Math.PI/180) * dist}px`;
+  const ty    = `${Math.sin(angle * Math.PI/180) * dist}px`;
+  h.style.cssText = `
+    left: calc(50% + ${Math.random()*100-50}px);
+    top:  calc(50% + ${Math.random()*100-50}px);
+    font-size: ${.7 + Math.random() * 1.4}rem;
+    color: hsl(${330 + Math.random()*30}, 70%, ${50 + Math.random()*20}%);
+    --tx: ${tx}; --ty: ${ty};
+    animation-delay: ${Math.random() * 6}s;
+    animation-duration: ${5 + Math.random() * 6}s;
+  `;
+  h.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+  finale.appendChild(h);
+}
+
+
+/* ── 10. PARALLAX on hero photo ── */
+const heroPhoto = document.querySelector('.hero-photo');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (heroPhoto) heroPhoto.style.transform = `scale(1.08) translateY(${y * .25}px)`;
+}, {passive:true});
+</script>
+
+</body>
+</html>
